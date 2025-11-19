@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ${DOCKER_SERVICE_NAME}:latest
+    container_name: ${DOCKER_SERVICE_NAME}
+    ports:
+      - ${DOCKER_SERVICE_PORT_MAPPING}
+    restart: ${DOCKER_SERVICE_RESTART}
+    environment:
+      # Runtime config - Dynamic environment variables (no rebuild needed!)
+      - PORT=${VITE_APP_PORT:-3000}
+      - NODE_ENV=${NODE_ENV:-production}
+    networks:
+      - network
+
+networks:
+  network:
+    driver: bridge
